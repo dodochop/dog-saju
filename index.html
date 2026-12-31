@@ -13,7 +13,7 @@
 /* 말랑 스티커: 버터색 바탕 위에 굵은 갈색 테두리와 눌린 그림자를 가진 흰 카드. 둥근 글씨, 강아지 캐릭터가 주인공. 밝은 화면 하나로 고정. */
 :root{
   color-scheme:light;
-  --bg:#FFF1D6; --dot:#FBE2B8; --card:#FFFDF8; --ink:#573821; --soft:#8A6B52; --line:#F0DDBE;
+  --bg:#FFF1D6; --dot:#FBE2B8; --card:#FFFDF8; --ink:#42271D; --soft:#8A6B52; --line:#F0DDBE;
   --pop:#F2894A; --pop-deep:#D96F30; --blush:#FFB3A8;
   --wood:#8FD6AE; --fire:#F89C8E; --earth:#F9D066; --metal:#D7DBE2; --water:#93B8F0;
   --display:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -26,7 +26,7 @@ body{margin:0;background:var(--bg);background-image:radial-gradient(var(--dot) 2
 .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 56px;display:flex;flex-direction:column;gap:26px}
 
 header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.logo{flex:none;width:68px;height:68px}
+.logo{flex:none;width:clamp(84px,22vw,112px);height:auto}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,9vw,60px);line-height:1;margin:0;letter-spacing:-0.01em}
 h1 em{font-style:normal;color:var(--pop)}
 .lede{margin:0;flex:1 1 260px;color:var(--soft);font-size:15px;max-width:30em}
@@ -98,12 +98,13 @@ button:hover{background:#F79A60}
 button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 footer{font-size:13px;color:var(--soft)}
 footer p{max-width:60em}
+footer a{color:var(--pop-deep)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g fill="#F2894A" stroke="#573821" stroke-width="3" stroke-linejoin="round"><ellipse cx="32" cy="42" rx="13" ry="10.5"/><ellipse cx="14.5" cy="28" rx="5.4" ry="7"/><ellipse cx="25.5" cy="17" rx="5.6" ry="7.4"/><ellipse cx="38.5" cy="17" rx="5.6" ry="7.4"/><ellipse cx="49.5" cy="28" rx="5.4" ry="7"/></g></svg>
+    <img class="logo" src="assets/chopssal-logo.svg" width="264" height="246" alt="찹쌀 로고: 선글라스를 쓴 보호자와 복슬복슬한 강아지">
     <h1>강아지 <em>사주</em></h1>
     <p class="lede">생일만 알면 돼요. 우리 아이가 타고난 여덟 글자로 성격과 기운, 새해 운세를 풀어 드려요.</p>
   </header>
@@ -153,6 +154,7 @@ footer p{max-width:60em}
 
   <footer>
     <p>연주는 입춘, 월주는 절기(태양 황경), 일주는 60갑자 일진으로 한국 표준시 기준 계산해요. 절기가 바뀌는 날 태어났다면 시간에 따라 월주가 달라질 수 있어요. 풀이는 재미로 보는 것이고, 건강과 행동 문제는 수의사와 상의해 주세요.</p>
+    <p>만든 곳 <a href="https://chopssal.com/">CHOPSSAL</a></p>
   </footer>
 </div>
 
@@ -250,35 +252,18 @@ function josa(word,a,b){
   return(c-0xAC00)%28?a:b;
 }
 
-// 일간별 강아지 캐릭터: 털색 10가지, 양(짝수)은 쫑긋 귀, 음(홀수)은 처진 귀, 머리 위에 오행 장식
-const FUR=['#F4C98C','#FFE6BD','#F6AD72','#FFD3B5','#DDAA72','#F5DFB6','#FFFFFF','#EEF0F3','#C4996F','#D9C3AE'];
-const EAR=['#D9A05E','#F2C58F','#DD8548','#F4A98A','#B98550','#E2BE84','#F2C58F','#C9CED6','#9C734F','#B79C84'];
-const TOPPER=[
-  '<path d="M90 34 C78 30 76 16 88 12 C96 18 96 28 90 34Z" fill="#8FD6AE"/><path d="M90 34 C100 34 108 26 104 16 C94 16 90 24 90 34Z" fill="#6FC497"/>',
-  '<path d="M92 36 C78 30 84 18 90 8 C94 16 104 20 102 30 C101 34 97 36 92 36Z" fill="#F89C8E"/><path d="M92 33 C87 30 89 25 92 20 C94 24 98 26 96 31Z" fill="#F9D066" stroke-width="2"/>',
-  '<circle cx="92" cy="22" r="12" fill="#F9D066"/><circle cx="88" cy="19" r="1.6" fill="#573821" stroke="none"/><circle cx="95" cy="21" r="1.6" fill="#573821" stroke="none"/><circle cx="90" cy="27" r="1.6" fill="#573821" stroke="none"/>',
-  '<path d="M92 6 Q94 20 108 22 Q94 24 92 38 Q90 24 76 22 Q90 20 92 6Z" fill="#FFFFFF"/>',
-  '<path d="M92 8 Q106 26 92 36 Q78 26 92 8Z" fill="#93B8F0"/>'
-];
+// 찹쌀 강아지 그림 한 장에 오행 색 동그라미와 오행 소품 딱지를 얹는다
+const EL_VAR=['--wood','--fire','--earth','--metal','--water'];
+const PROP=['wood','fire','earth','metal','water'];
 function dogSVG(stem){
-  const fur=FUR[stem],ear=EAR[stem],floppy=stem%2===1;
-  const ears=floppy
-    ?'<ellipse cx="24" cy="62" rx="13" ry="25" transform="rotate(16 24 62)" fill="'+ear+'"/><ellipse cx="96" cy="62" rx="13" ry="25" transform="rotate(-16 96 62)" fill="'+ear+'"/>'
-    :'<path d="M22 54 L28 16 L54 36Z" fill="'+ear+'"/><path d="M98 54 L92 16 L66 36Z" fill="'+ear+'"/>';
-  const eyes=floppy
-    ?'<path d="M39 63 Q45 56 51 63" fill="none"/><path d="M69 63 Q75 56 81 63" fill="none"/>'
-    :'<circle cx="45" cy="62" r="4.6" fill="#573821" stroke="none"/><circle cx="75" cy="62" r="4.6" fill="#573821" stroke="none"/><circle cx="46.6" cy="60.4" r="1.5" fill="#fff" stroke="none"/><circle cx="76.6" cy="60.4" r="1.5" fill="#fff" stroke="none"/>';
-  return '<svg class="dog" viewBox="0 0 120 112" role="img" aria-label="강아지 캐릭터"><g stroke="#573821" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">'+
-    ears+
-    '<ellipse cx="60" cy="66" rx="40" ry="36" fill="'+fur+'"/>'+
-    '<ellipse cx="60" cy="80" rx="19" ry="14" fill="#FFF8EC" stroke="none"/>'+
-    '<ellipse cx="35" cy="77" rx="6.5" ry="4" fill="#FFB3A8" stroke="none"/><ellipse cx="85" cy="77" rx="6.5" ry="4" fill="#FFB3A8" stroke="none"/>'+
-    eyes+
-    '<path d="M56 86 Q60 96 64 86Z" fill="#F89C8E" stroke-width="2.5"/>'+
-    '<path d="M60 77 Q60 86 52 85 M60 77 Q60 86 68 85" fill="none"/>'+
-    '<ellipse cx="60" cy="74" rx="6" ry="4.4" fill="#573821" stroke="none"/>'+
-    TOPPER[Math.floor(stem/2)]+
-    '</g></svg>';
+  const el=Math.floor(stem/2);
+  return '<svg class="dog" viewBox="182 130 660 780" role="img" aria-label="찹쌀 강아지 캐릭터">'+
+    '<circle cx="512" cy="570" r="322" style="fill:var('+EL_VAR[el]+')" stroke="#42271D" stroke-width="14"/>'+
+    '<g fill="#FFFDF8"><ellipse cx="512" cy="512" rx="228" ry="150"/><circle cx="425" cy="358" r="52"/><circle cx="612" cy="380" r="52"/><ellipse cx="505" cy="770" rx="175" ry="105"/></g>'+
+    '<image href="assets/dog-base.png" x="0" y="0" width="1024" height="1024"/>'+
+    '<circle cx="728" cy="252" r="106" fill="#FFFDF8" stroke="#42271D" stroke-width="14"/>'+
+    '<image href="assets/prop-'+PROP[el]+'.png" x="638" y="162" width="180" height="180"/>'+
+    '</svg>';
 }
 
 const $=id=>document.getElementById(id);
