@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강아지 사주</title>
+<meta name="claude:search" content="강아지 생일을 넣으면 사주팔자(연주·월주·일주·시주)를 계산해 성격, 오행 균형, 새해 운세, 보호자와의 궁합을 풀어 주는 한국어 페이지. 이름과 생년월일, 태어난 시간을 입력하면 한자 명식표와 풀이가 바로 바뀐다. 한지색 바탕에 큰 한자와 붉은 발도장이 있는 만세력 느낌의 디자인. 반려견 사주, 멍멍이 운세, 펫 사주라고도 부른다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@500;700;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 왼쪽에 입력(붙박이), 오른쪽에 세로로 긴 명식 두루마리. 큰 한자 여덟 글자가 주인공이고 나머지는 조용하게. */
+:root{
+  --paper:#EDF0EA; --sheet:#F8F9F5; --ink:#1A2230; --muted:#5C6675; --line:#C9CFC6;
+  --indigo:#27457F; --seal:#C23A2B;
+  --wood:#2E7A58; --fire:#C23A2B; --earth:#A9791A; --metal:#7C8792; --water:#22304E;
+  --display:"Hahmlet","Noto Serif KR","Apple SD Gothic Neo",serif;
+  --hanja:"Noto Serif KR","Hahmlet",serif;
+  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#11151B; --sheet:#1A2029; --ink:#E7EAE3; --muted:#98A2AE; --line:#2E3743;
+    --indigo:#8FAEE8; --seal:#E0574A;
+    --wood:#5DB58C; --fire:#E86A5C; --earth:#D8AB4A; --metal:#B4BDC7; --water:#7F9BD6;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#11151B; --sheet:#1A2029; --ink:#E7EAE3; --muted:#98A2AE; --line:#2E3743;
+  --indigo:#8FAEE8; --seal:#E0574A;
+  --wood:#5DB58C; --fire:#E86A5C; --earth:#D8AB4A; --metal:#B4BDC7; --water:#7F9BD6;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:36px}
+
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:18px}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,8vw,76px);line-height:1;margin:0;letter-spacing:-0.03em}
+h1 span{font-family:var(--hanja);font-weight:700;font-size:.3em;letter-spacing:.3em;color:var(--indigo);margin-left:.5em;vertical-align:.5em}
+.lede{margin:0;max-width:30em;color:var(--muted);font-size:15px}
+
+.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+form{display:flex;flex-direction:column;gap:16px;position:sticky;top:20px}
+@media (max-width:820px){form{position:static}}
+.field{display:flex;flex-direction:column;gap:6px}
+label{font-family:var(--display);font-weight:700;font-size:14px}
+label small{font-family:var(--body);font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+input,select{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:10px 12px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.divider{border-top:1px dashed var(--line);margin:4px 0 0;padding-top:16px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.note.err{color:var(--seal)}
+
+.result{display:flex;flex-direction:column;gap:32px;min-width:0}
+
+.scroll{position:relative;background:var(--sheet);border:1px solid var(--line);border-top:6px solid var(--ink);border-bottom:6px solid var(--ink);padding:26px 24px 22px;display:flex;flex-direction:column;gap:20px}
+.scroll-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.who{font-family:var(--display);font-weight:900;font-size:clamp(24px,4vw,34px);line-height:1.2;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+.meta{margin:6px 0 0;color:var(--muted);font-size:14px}
+.seal{flex:none;width:64px;height:64px;transform:rotate(-6deg);color:var(--seal)}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pillar{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 4px 16px;border-left:1px solid var(--line)}
+.pillar:first-child{border-left:0}
+.pillar .cap{font-size:13px;color:var(--muted)}
+.pillar.me{background:color-mix(in srgb,var(--indigo) 9%,transparent)}
+.pillar.me .cap{color:var(--indigo);font-weight:700}
+.glyph{font-family:var(--hanja);font-weight:900;font-size:clamp(44px,10vw,84px);line-height:1.08}
+.read{font-size:13px;color:var(--muted)}
+.pillar.unknown .glyph{color:var(--line)}
+.e0{color:var(--wood)}.e1{color:var(--fire)}.e2{color:var(--earth)}.e3{color:var(--metal)}.e4{color:var(--water)}
+.b0{background:var(--wood)}.b1{background:var(--fire)}.b2{background:var(--earth)}.b3{background:var(--metal)}.b4{background:var(--water)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+
+section{display:flex;flex-direction:column;gap:10px}
+h2{font-family:var(--display);font-weight:700;font-size:15px;margin:0;color:var(--indigo);letter-spacing:.02em}
+h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,3.4vw,28px);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0;max-width:34em}
+.tip{font-size:14px;color:var(--muted)}
+.tip b{color:var(--ink);font-weight:400;border-bottom:1px solid var(--line)}
+
+.bars{display:flex;flex-direction:column;gap:8px;max-width:34em}
+.bar{display:grid;grid-template-columns:3.6em minmax(0,1fr) 2.2em;align-items:center;gap:10px;font-size:14px}
+.bar .name{font-family:var(--display);font-weight:700}
+.track{height:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:2px;overflow:hidden}
+.fill{height:100%;border-radius:2px;transition:width .5s ease}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.pair{border-left:4px solid var(--seal);padding-left:16px}
+.score{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.score small{font-size:15px;font-weight:500;color:var(--muted);margin-left:4px}
+
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+button{font:inherit;font-family:var(--display);font-weight:700;font-size:14px;cursor:pointer;color:var(--sheet);background:var(--ink);border:0;border-radius:4px;padding:10px 16px}
+button:hover{background:var(--indigo)}
+footer{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted)}
+footer p{max-width:60em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>강아지 사주<span>犬四柱</span></h1>
+    <p class="lede">생일만 알면 됩니다. 우리 아이가 타고난 여덟 글자를 뽑아 성격과 기운, 새해 운세를 풀어 드려요.</p>
+  </header>
+
+  <div class="cols">
+    <form id="saju-form" autocomplete="off">
+      <div class="field">
+        <label for="dog-name">이름</label>
+        <input id="dog-name" type="text" maxlength="20" value="보리">
+      </div>
+      <div class="field">
+        <label for="birth-date">생일<small>양력</small></label>
+        <input id="birth-date" type="date" min="1990-01-01" value="2022-05-14">
+      </div>
+      <div class="field">
+        <label for="birth-hour">태어난 시간<small>몰라도 괜찮아요</small></label>
+        <select id="birth-hour">
+          <option value="" selected>모름</option>
+          <option value="0">자시 · 23~1시</option>
+          <option value="1">축시 · 1~3시</option>
+          <option value="2">인시 · 3~5시</option>
+          <option value="3">묘시 · 5~7시</option>
+          <option value="4">진시 · 7~9시</option>
+          <option value="5">사시 · 9~11시</option>
+          <option value="6">오시 · 11~13시</option>
+          <option value="7">미시 · 13~15시</option>
+          <option value="8">신시 · 15~17시</option>
+          <option value="9">유시 · 17~19시</option>
+          <option value="10">술시 · 19~21시</option>
+          <option value="11">해시 · 21~23시</option>
+        </select>
+      </div>
+      <div class="field divider">
+        <label for="owner-date">보호자 생일<small>궁합용 · 선택</small></label>
+        <input id="owner-date" type="date" min="1920-01-01">
+      </div>
+      <p class="note" id="form-note"></p>
+    </form>
+
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+
+  <footer>
+    <p>연주는 입춘, 월주는 절기(태양 황경), 일주는 60갑자 일진으로 한국 표준시 기준 계산합니다. 절기가 바뀌는 날 태어났다면 시간에 따라 월주가 달라질 수 있어요. 풀이는 재미로 보는 것이고, 건강과 행동 문제는 수의사와 상의해 주세요.</p>
+  </footer>
+</div>
+
+<script>
+const STEMS=[['갑','甲'],['을','乙'],['병','丙'],['정','丁'],['무','戊'],['기','己'],['경','庚'],['신','辛'],['임','壬'],['계','癸']];
+const BRANCHES=[['자','子','쥐'],['축','丑','소'],['인','寅','호랑이'],['묘','卯','토끼'],['진','辰','용'],['사','巳','뱀'],['오','午','말'],['미','未','양'],['신','申','원숭이'],['유','酉','닭'],['술','戌','개'],['해','亥','돼지']];
+const BRANCH_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const stemEl=i=>Math.floor(i/2);
+const mod=(n,m)=>((n%m)+m)%m;
+
+const ELEMENTS=[
+  {k:'목',h:'木',strong:'자라려는 힘이 넘쳐요. 에너지가 쌓이면 물어뜯기로 풀기 쉬우니 씹을 거리를 넉넉히 챙겨 주세요.',fill:'풀밭 산책, 나무 장난감, 초록색 하네스'},
+  {k:'화',h:'火',strong:'흥이 많고 금방 달아올라요. 신나게 논 뒤에는 차분히 식히는 시간을 꼭 넣어 주세요.',fill:'햇볕 드는 창가 자리, 한낮 산책, 빨간 공'},
+  {k:'토',h:'土',strong:'안정감이 크고 식탐도 큰 편이에요. 간식은 눈대중 말고 저울로 재 주세요.',fill:'흙길 산책, 매일 같은 시간표, 노란 방석'},
+  {k:'금',h:'金',strong:'규칙에 강하고 고집도 단단해요. 훈련은 짧고 분명하게, 끝은 늘 칭찬으로 맺어 주세요.',fill:'짧은 훈련 놀이, 흰색이나 은색 인식표'},
+  {k:'수',h:'水',strong:'생각이 많고 예민한 편이에요. 혼자 숨을 수 있는 조용한 집을 마련해 주세요.',fill:'물놀이, 집 안 곳곳의 물그릇, 남색 리드줄'}
+];
+
+const DAY_MASTER=[
+  {t:'숲에서 제일 큰 나무',d:'곧고 당당해요. 산책 방향은 자기가 정해야 직성이 풀리고, 한번 마음먹은 길은 잘 안 바꿉니다. 처음 보는 친구에게도 먼저 다가가는 대장 기질이 있어요.',play:'긴 코스 산책, 터그 놀이'},
+  {t:'담장을 타는 덩굴',d:'유연하고 눈치가 빨라요. 집안 분위기를 제일 먼저 읽고 가장 편한 무릎을 찾아냅니다. 애교로 원하는 걸 얻어 내는 협상가예요.',play:'노즈워크, 숨겨 둔 간식 찾기'},
+  {t:'한낮의 해',d:'밝고 숨김이 없어요. 반가우면 온몸으로 반기고, 관심이 다른 데 가 있으면 금방 티를 냅니다. 어디서든 분위기를 띄우는 담당이에요.',play:'공놀이, 친구들과 운동장'},
+  {t:'따뜻한 촛불',d:'다정하고 섬세해요. 보호자 기분이 가라앉은 날이면 말없이 옆에 붙어 있습니다. 낯선 곳에서는 마음을 여는 데 시간이 조금 필요해요.',play:'담요 숨바꼭질, 무릎 위 낮잠'},
+  {t:'듬직한 산',d:'느긋하고 잘 흔들리지 않아요. 천둥이 쳐도 초인종이 울려도 일단 지켜봅니다. 대신 한번 버티기 시작하면 꿈쩍도 하지 않아요.',play:'천천히 걷는 냄새 산책'},
+  {t:'기름진 밭',d:'순하고 살뜰해요. 가족을 한 명씩 챙기고 자기 자리와 자기 물건을 아낍니다. 하루 일과가 늘 같을 때 가장 편안해해요.',play:'간식 매트, 익숙한 동네 한 바퀴'},
+  {t:'단단한 바위',d:'의리 있고 좋고 싫음이 분명해요. 좋아하는 사람은 끝까지 따르고 싫은 건 단호하게 거절합니다. 집 지키는 일에 진심이에요.',play:'훈련 놀이, 장애물 넘기'},
+  {t:'반짝이는 보석',d:'깔끔하고 예민해요. 발에 물 묻는 걸 싫어하고 잠자리가 바뀌면 바로 알아챕니다. 칭찬받을 때 가장 빛나요.',play:'빗질 시간, 새 개인기 배우기'},
+  {t:'넓은 바다',d:'호기심이 많고 활동 반경이 넓어요. 새 길, 새 냄새, 새 친구를 좋아하고 머리 회전이 빠릅니다. 지루하면 스스로 일을 만들어 내요.',play:'물놀이, 처음 가 보는 산책로'},
+  {t:'촉촉한 이슬비',d:'조용하고 감수성이 깊어요. 작은 소리에도 귀를 세우고 혼자 있는 시간이 필요합니다. 믿는 사람에게만 배를 보여 줘요.',play:'한적한 길 산책, 퍼즐 장난감'}
+];
+
+const YEAR_LUCK={
+  same:['친구 복이 드는 해','타고난 기운과 같은 기운이 들어와 자신감이 올라갑니다. 활동량이 늘고 친구가 많아져요. 장난감이나 간식을 두고 다툼이 생기지 않게 살펴 주세요.'],
+  gen:['재주가 터지는 해','표현하는 힘이 강해집니다. 새 개인기를 가르치기 좋고, 하고 싶은 말이 많아져 짖음이 늘 수 있어요. 에너지를 놀이로 풀어 주세요.'],
+  ctl:['먹을 복이 따르는 해','간식과 선물이 들어올 일이 많습니다. 좋은 일이지만 체중은 달마다 한 번씩 재 주세요.'],
+  pressed:['규칙이 생기는 해','이사, 미용, 병원처럼 낯선 일정이 늘 수 있습니다. 미리 조금씩 연습해 두면 한결 수월하게 지나가요.'],
+  fed:['사랑받는 해','돌봐 주는 손길이 늘고 쉬는 복이 좋습니다. 늘어지기 쉬우니 산책만큼은 거르지 마세요.']
+};
+
+const PAIR={
+  same:[90,'닮은꼴 한 쌍','둘의 기운이 같아요. 좋아하는 것도, 고집 부리는 지점도 닮았습니다. 말하지 않아도 통하지만 둘 다 물러서지 않는 날은 보호자가 먼저 져 주세요.'],
+  gen:[95,'주는 만큼 자라는 사이','보호자의 기운이 강아지를 키워 줍니다. 쏟은 정성이 그대로 드러나는 궁합이에요. 다 해 주고 싶은 마음에 과보호가 되지 않게만 조심하세요.'],
+  fed:[92,'강아지가 보호자를 살리는 사이','강아지의 기운이 보호자에게 힘을 줍니다. 집에 돌아오면 피로가 풀리는 데에는 이유가 있어요.'],
+  ctl:[78,'보호자가 이끄는 사이','보호자의 기운이 한 수 위라 훈련이 잘 먹힙니다. 다그치면 금방 주눅 드니 목소리는 낮게, 칭찬은 크게 해 주세요.'],
+  pressed:[74,'강아지가 주도권을 쥔 사이','강아지의 기운이 보호자를 누릅니다. 귀엽다고 다 들어주다 보면 집안 서열이 뒤집혀요. 규칙 몇 가지는 꼭 지켜 주세요.']
+};
+
+function jdn(y,m,d){
+  const a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;
+  return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;
+}
+function sunLongitude(jd){
+  const n=jd-2451545.0,rad=Math.PI/180;
+  const L=280.460+0.9856474*n,g=(357.528+0.9856003*n)*rad;
+  return mod(L+1.915*Math.sin(g)+0.020*Math.sin(2*g),360);
+}
+// a에서 본 b와의 관계
+function relation(a,b){
+  if(a===b)return'same';
+  if((a+1)%5===b)return'gen';
+  if((b+1)%5===a)return'fed';
+  if((a+2)%5===b)return'ctl';
+  return'pressed';
+}
+function pillars(y,m,d,hourIdx){
+  const day=jdn(y,m,d);
+  const hour=hourIdx==null?12:(hourIdx===0?0.5:hourIdx*2);
+  const lon=sunLongitude(day-0.5+(hour-9)/24);
+  const sy=m===1?y-1:(m===2&&lon<315?y-1:y);
+  const ys=mod(sy-4,10),yb=mod(sy-4,12);
+  const mi=Math.floor(mod(lon-315,360)/30);
+  const ms=mod((ys%5)*2+2+mi,10),mb=mod(mi+2,12);
+  const ds=mod(day+9,10),db=mod(day+1,12);
+  const out={year:[ys,yb],month:[ms,mb],day:[ds,db],hour:null};
+  if(hourIdx!=null)out.hour=[mod((ds%5)*2+hourIdx,10),hourIdx];
+  return out;
+}
+function parseDate(s){
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+  if(!m)return null;
+  const y=+m[1],mo=+m[2],d=+m[3],t=new Date(y,mo-1,d);
+  if(t.getFullYear()!==y||t.getMonth()!==mo-1||t.getDate()!==d)return null;
+  return{y,m:mo,d,t};
+}
+function ageText(b,now){
+  let months=(now.getFullYear()-b.y)*12+(now.getMonth()+1-b.m)-(now.getDate()<b.d?1:0);
+  if(months<1)return'태어난 지 한 달이 안 됐어요';
+  const yy=Math.floor(months/12),mm=months%12;
+  return((yy?yy+'살 ':'')+(mm?mm+'개월':'')).trim();
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function josa(word,a,b){
+  const c=word.charCodeAt(word.length-1);
+  if(c<0xAC00||c>0xD7A3)return a;
+  return(c-0xAC00)%28?a:b;
+}
+
+const SEAL='<svg class="seal" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="32" cy="41" rx="12" ry="9.5" fill="currentColor"/><ellipse cx="16.5" cy="29" rx="4.6" ry="6" fill="currentColor"/><ellipse cx="26" cy="19.5" rx="4.8" ry="6.4" fill="currentColor"/><ellipse cx="38" cy="19.5" rx="4.8" ry="6.4" fill="currentColor"/><ellipse cx="47.5" cy="29" rx="4.6" ry="6" fill="currentColor"/></svg>';
+
+const $=id=>document.getElementById(id);
+let lastSummary='';
+
+function pillarCell(cap,p,me){
+  if(!p)return'<div class="pillar unknown"><span class="cap">'+cap+'</span><span class="glyph">?</span><span class="glyph">?</span><span class="read">시간 모름</span></div>';
+  const [s,b]=p;
+  return'<div class="pillar'+(me?' me':'')+'"><span class="cap">'+cap+'</span>'+
+    '<span class="glyph e'+stemEl(s)+'">'+STEMS[s][1]+'</span>'+
+    '<span class="glyph e'+BRANCH_EL[b]+'">'+BRANCHES[b][1]+'</span>'+
+    '<span class="read">'+STEMS[s][0]+BRANCHES[b][0]+'</span></div>';
+}
+
+function render(){
+  const note=$('form-note'),box=$('result');
+  const rawName=$('dog-name').value.trim()||'우리 강아지';
+  const name=esc(rawName);
+  const b=parseDate($('birth-date').value);
+  const hv=$('birth-hour').value,hourIdx=hv===''?null:+hv;
+  const now=new Date();
+  const isExample=$('dog-name').value==='보리'&&$('birth-date').value==='2022-05-14';
+  note.className='note';
+  note.textContent=isExample?'예시로 보리(2022년 5월 14일생)의 사주를 채워 두었어요. 우리 아이 정보로 바꿔 보세요.':'';
+
+  if(!b){note.className='note err';note.textContent='생일을 연·월·일까지 넣어 주세요.';return;}
+  if(b.t>now){note.className='note err';note.textContent='생일이 오늘보다 뒤예요. 날짜를 다시 확인해 주세요.';return;}
+  if(b.y<1990){note.className='note err';note.textContent='1990년 이후 생일만 계산할 수 있어요.';return;}
+
+  const P=pillars(b.y,b.m,b.d,hourIdx);
+  const me=P.day[0],meEl=stemEl(me),dm=DAY_MASTER[me];
+  const zodiac=BRANCHES[P.year[1]][2];
+
+  const counts=[0,0,0,0,0];
+  [P.year,P.month,P.day,P.hour].forEach(p=>{if(p){counts[stemEl(p[0])]++;counts[BRANCH_EL[p[1]]]++;}});
+  const total=counts.reduce((a,c)=>a+c,0),max=Math.max(...counts);
+  const top=counts.indexOf(max);
+  const missing=counts.map((c,i)=>c===0?i:-1).filter(i=>i>=0);
+  const weakest=missing.length?missing:[counts.indexOf(Math.min(...counts))];
+
+  const luckYear=now.getMonth()>=10?now.getFullYear()+1:now.getFullYear();
+  const ls=mod(luckYear-4,10),lb=mod(luckYear-4,12);
+  const luck=YEAR_LUCK[relation(meEl,stemEl(ls))];
+  const luckName=luckYear+'년 '+STEMS[ls][0]+BRANCHES[lb][0]+'년';
+
+  let h='';
+  h+='<div class="scroll"><div class="scroll-head"><div><p class="who">'+name+'의 명식</p>'+
+     '<p class="meta">'+b.y+'년 '+b.m+'월 '+b.d+'일생 · '+esc(ageText(b,now))+' · '+zodiac+'띠'+(zodiac==='개'?' (강아지 중의 강아지)':'')+'</p></div>'+SEAL+'</div>'+
+     '<div class="pillars">'+pillarCell('시주',P.hour)+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div>'+
+     '<ul class="legend">'+ELEMENTS.map((e,i)=>'<li><i class="b'+i+'"></i>'+e.k+' '+e.h+'</li>').join('')+'</ul></div>';
+
+  h+='<section><h2>타고난 성격 · 일간 '+STEMS[me][1]+' '+STEMS[me][0]+ELEMENTS[meEl].k+'</h2>'+
+     '<h3>'+name+josa(rawName,'은','는')+' '+dm.t+'</h3><p>'+dm.d+'</p>'+
+     '<p class="tip">잘 맞는 놀이 <b>'+dm.play+'</b></p></section>';
+
+  h+='<section><h2>오행 균형 · '+total+'글자</h2><div class="bars">'+
+     ELEMENTS.map((e,i)=>'<div class="bar"><span class="name e'+i+'">'+e.k+' '+e.h+'</span><span class="track"><span class="fill b'+i+'" style="display:block;width:'+(max?counts[i]/max*100:0)+'%"></span></span><span class="n">'+counts[i]+'</span></div>').join('')+
+     '</div><p><strong>'+ELEMENTS[top].k+' 기운이 가장 강해요.</strong> '+ELEMENTS[top].strong+'</p>'+
+     weakest.map(i=>'<p class="tip">'+(counts[i]===0?'없는':'약한')+' '+ELEMENTS[i].k+' 기운 채우기 <b>'+ELEMENTS[i].fill+'</b></p>').join('')+
+     '</section>';
+
+  h+='<section><h2>'+luckName+' 운세</h2><h3>'+luck[0]+'</h3><p>'+luck[1]+'</p></section>';
+
+  const o=parseDate($('owner-date').value);
+  let pairLine='';
+  if(o&&o.t<=now){
+    const oEl=stemEl(pillars(o.y,o.m,o.d,null).day[0]);
+    const pr=PAIR[relation(oEl,meEl)];
+    pairLine=' 보호자 궁합 '+pr[0]+'점, '+pr[1]+'.';
+    h+='<section><h2>보호자 궁합 · 보호자 '+ELEMENTS[oEl].k+' '+ELEMENTS[oEl].h+' × '+name+' '+ELEMENTS[meEl].k+' '+ELEMENTS[meEl].h+'</h2>'+
+       '<div class="pair"><div class="score">'+pr[0]+'<small>점</small></div><h3>'+pr[1]+'</h3><p>'+pr[2]+'</p></div></section>';
+  }else{
+    h+='<section><h2>보호자 궁합</h2><p class="tip">왼쪽에 보호자 생일을 넣으면 둘의 궁합을 봐 드려요.</p></section>';
+  }
+
+  h+='<div class="actions"><button type="button" id="copy-btn">결과 복사하기</button><span class="note" id="copy-note" role="status"></span></div>';
+  box.innerHTML=h;
+
+  const ps=p=>STEMS[p[0]][0]+BRANCHES[p[1]][0];
+  lastSummary='[강아지 사주] '+rawName+' ('+zodiac+'띠)\n'+
+    '연주 '+ps(P.year)+' · 월주 '+ps(P.month)+' · 일주 '+ps(P.day)+(P.hour?' · 시주 '+ps(P.hour):'')+'\n'+
+    '성격: '+dm.t+'. '+dm.d+'\n'+
+    '오행: '+ELEMENTS.map((e,i)=>e.k+' '+counts[i]).join(', ')+'\n'+
+    luckName+': '+luck[0]+'.'+pairLine;
+}
+
+document.addEventListener('input',e=>{if(e.target.closest('#saju-form'))render();});
+document.addEventListener('change',e=>{if(e.target.closest('#saju-form'))render();});
+$('saju-form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('click',e=>{
+  if(e.target.id!=='copy-btn')return;
+  const n=$('copy-note');
+  try{
+    navigator.clipboard.writeText(lastSummary).then(()=>{n.textContent='복사했어요. 원하는 곳에 붙여 넣으세요.';},()=>{n.textContent='복사가 막혀 있어요. 화면을 캡처해서 공유해 주세요.';});
+  }catch(err){n.textContent='복사가 막혀 있어요. 화면을 캡처해서 공유해 주세요.';}
+});
+render();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
