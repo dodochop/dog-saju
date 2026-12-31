@@ -62,17 +62,18 @@ details[open] summary::before{content:"−"}
 
 .result{display:flex;flex-direction:column;gap:22px;min-width:0}
 
-.tag{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.3;background:var(--earth-p);border-radius:999px;padding:2px 16px;transform:rotate(-1.5deg);margin-left:-6px}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:20px;line-height:1.3;background:var(--earth-p);border-radius:999px;padding:2px 16px;margin-left:-4px}
 .tag.t1{background:var(--fire-p)}.tag.t2{background:var(--wood-p)}.tag.t3{background:var(--water-p)}.tag.t4{background:var(--fire-p)}
 
 .hero{flex-direction:row;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-top:30px}
-.dog{flex:none;width:clamp(108px,29vw,200px);height:auto;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.dog{flex:none;width:clamp(124px,33vw,240px);height:auto;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes pop{from{transform:scale(.86) rotate(-5deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.dog{animation:none}}
 .hero-text{flex:1 1 130px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .who{font-family:var(--display);font-weight:700;font-size:clamp(32px,7vw,48px);line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 .who em{font-style:normal;background:linear-gradient(transparent 58%,var(--hi) 58%)}
 .meta{margin:0;color:var(--soft);font-size:14px}
+@media (max-width:480px){.hero{flex-direction:column;align-items:stretch;gap:6px}.hero .dog{width:min(66%,240px);align-self:center}.hero-text{flex:none}}
 
 .pillars{flex:1 1 100%;max-width:440px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
 .pillar{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -99,10 +100,17 @@ p{margin:0;max-width:33em}
 
 .pair-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .pair-top h3{margin:0}
-.score{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--fire-p);font-family:var(--display);font-weight:700;font-size:44px;line-height:.9;transform:rotate(-4deg);font-variant-numeric:tabular-nums}
+.score{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--fire-p);font-family:var(--display);font-weight:700;font-size:44px;line-height:.9;font-variant-numeric:tabular-nums}
 .score small{display:block;font-size:16px;text-align:center}
 
 .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.from-link{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--earth-p);border-radius:20px;padding:12px 18px}
+.from-link p{font-size:15px}
+.from-link b{font-family:var(--display);font-size:21px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:20px;padding:8px 20px}
+button.ghost:hover{background:var(--card)}
+.brand{flex:1 1 100%;display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--soft)}
+.brand img{width:34px;height:auto}
 button{font:inherit;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;cursor:pointer;color:var(--card);background:var(--ink);border:0;border-radius:999px;padding:10px 26px;transition:transform .08s}
 button:hover{background:#5A3A2C}
 button:active{transform:scale(.97)}
@@ -258,22 +266,38 @@ function ageText(b,now){
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function josa(word,a,b){
   const c=word.charCodeAt(word.length-1);
-  if(c<0xAC00||c>0xD7A3)return a;
+  if(c<0xAC00||c>0xD7A3)return'';
   return(c-0xAC00)%28?a:b;
 }
 
-// 찹쌀 강아지 선 그림 옆에 오행 소품을 얹는다 (색은 넣지 않음)
-const PROP=['wood','fire','earth','metal','water'];
+// 일간 열 가지마다 찹쌀 강아지 그림이 따로 있다 (assets/dog-0.png ~ dog-9.png, 색 없는 선 그림)
 function dogSVG(stem){
-  const el=Math.floor(stem/2);
-  return '<svg class="dog" viewBox="214 150 640 760" role="img" aria-label="찹쌀 강아지 캐릭터">'+
-    '<image href="assets/dog-base.png" x="0" y="0" width="1024" height="1024"/>'+
-    '<image href="assets/prop-'+PROP[el]+'.png" x="640" y="150" width="200" height="200"/>'+
-    '</svg>';
+  if(stem!=null)return'<img class="dog" src="assets/dog-'+stem+'.png" width="1024" height="1024" alt="'+DAY_MASTER[stem].t+' 모습의 찹쌀 강아지">';
+  return '<svg class="dog" viewBox="214 250 596 680" role="img" aria-label="찹쌀 강아지"><image href="assets/dog-base.png" x="0" y="0" width="1024" height="1024"/></svg>';
+}
+
+// 주소에 담긴 강아지 정보(#n=이름&b=생일&h=시간). 보호자 생일은 주소에 담지 않는다.
+function readHash(){
+  const q=new URLSearchParams(location.hash.slice(1)),b=q.get('b'),h=q.get('h')||'';
+  if(!parseDate(b))return null;
+  return{n:(q.get('n')||'').slice(0,20),b,h:/^(\d|1[01])$/.test(h)?h:''};
+}
+function shareURL(){
+  const q=new URLSearchParams(),n=$('dog-name').value.trim();
+  if(n)q.set('n',n);
+  q.set('b',$('birth-date').value);
+  if($('birth-hour').value!=='')q.set('h',$('birth-hour').value);
+  return location.origin+location.pathname+'#'+q.toString();
+}
+function setHash(on){
+  try{history.replaceState(null,'',on?shareURL():location.pathname+location.search);}catch(e){}
+}
+function emptyCard(){
+  return'<div class="card hero">'+dogSVG(null)+'<div class="hero-text"><p class="who" style="font-size:clamp(25px,5.8vw,40px)">생일을 알려 주면<br>바로 봐 드릴게요</p><p class="meta">이름과 생일만 있으면 돼요.</p></div></div>';
 }
 
 const $=id=>document.getElementById(id);
-let lastSummary='';
+let lastSummary='',lastURL='',fromLink=false;
 
 function pillarCell(cap,p,me){
   const [s,b]=p;
@@ -281,6 +305,9 @@ function pillarCell(cap,p,me){
     '<div class="jelly b'+stemEl(s)+'">'+STEMS[s][0]+'<small>'+STEMS[s][1]+'</small></div>'+
     '<div class="jelly b'+BRANCH_EL[b]+'">'+BRANCHES[b][0]+'<small>'+BRANCHES[b][1]+'</small></div>'+
     '<span class="cap">'+cap+'</span></div>';
+}
+function shareRow(){
+  return'<div class="actions"><button type="button" class="share-btn">결과 공유하기</button><span class="note" role="status"></span></div>';
 }
 function unknownCell(cap){
   return'<div class="pillar unknown"><div class="jelly">?</div><div class="jelly">?</div><span class="cap">'+cap+'</span></div>';
@@ -297,9 +324,9 @@ function render(){
   note.className='note';
   note.textContent=isExample?'예시로 보리(2022년 5월 14일생)를 넣어 두었어요. 우리 아이 정보로 바꿔 보세요.':'';
 
-  if(!b){note.className='note err';note.textContent='생일을 연·월·일까지 넣어 주세요.';return;}
-  if(b.t>now){note.className='note err';note.textContent='생일이 오늘보다 뒤예요. 날짜를 다시 확인해 주세요.';return;}
-  if(b.y<1990){note.className='note err';note.textContent='1990년 이후 생일만 계산할 수 있어요.';return;}
+  if(!b){if($('birth-date').value){note.className='note err';note.textContent='생일을 연·월·일까지 넣어 주세요.';}box.innerHTML=emptyCard();lastSummary='';setHash(false);return;}
+  if(b.t>now){note.className='note err';note.textContent='생일이 오늘보다 뒤예요. 날짜를 다시 확인해 주세요.';box.innerHTML=emptyCard();lastSummary='';setHash(false);return;}
+  if(b.y<1990){note.className='note err';note.textContent='1990년 이후 생일만 계산할 수 있어요.';box.innerHTML=emptyCard();lastSummary='';setHash(false);return;}
 
   const P=pillars(b.y,b.m,b.d,hourIdx);
   const me=P.day[0],meEl=stemEl(me),dm=DAY_MASTER[me];
@@ -315,13 +342,16 @@ function render(){
   const luckYear=now.getMonth()>=10?now.getFullYear()+1:now.getFullYear();
   const ls=mod(luckYear-4,10),lb=mod(luckYear-4,12);
   const luck=YEAR_LUCK[relation(meEl,stemEl(ls))];
-  const luckName=luckYear+'년 '+STEMS[ls][0]+BRANCHES[lb][0]+'년';
+  const luckName=luckYear+' '+STEMS[ls][0]+BRANCHES[lb][0]+'년';
 
   let h='';
+  if(fromLink)h+='<div class="from-link"><p>친구가 보낸 <b>'+name+'</b>의 사주예요.</p><button type="button" class="ghost" id="mine-btn">우리 아이도 보기</button></div>';
   h+='<div class="card hero">'+dogSVG(me)+
      '<div class="hero-text"><p class="who">'+name+josa(rawName,'은','는')+'<br><em>'+dm.t+'</em></p>'+
      '<p class="meta">'+b.y+'년 '+b.m+'월 '+b.d+'일생 · '+esc(ageText(b,now))+' · '+zodiac+'띠'+(zodiac==='개'?' (강아지 중의 강아지)':'')+'</p></div>'+
-     '<div class="pillars">'+(P.hour?pillarCell('시주',P.hour):unknownCell('시주'))+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div></div>';
+     '<div class="pillars">'+(P.hour?pillarCell('시주',P.hour):unknownCell('시주'))+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div>'+
+     '<p class="brand"><img src="assets/chopssal-logo.svg" alt="" width="264" height="246">강아지 사주 · CHOPSSAL</p></div>';
+  h+=shareRow();
 
   h+='<section class="card"><span class="tag t1">타고난 성격 · '+STEMS[me][0]+ELEMENTS[meEl].k+'</span>'+
      '<p>'+dm.d+'</p>'+
@@ -349,30 +379,50 @@ function render(){
     h+='<section class="card"><span class="tag t4">보호자 궁합</span><p>보호자 생일을 넣으면 둘의 궁합을 봐 드려요.</p></section>';
   }
 
-  h+='<div class="actions"><button type="button" id="copy-btn">결과 복사하기</button><span class="note" id="copy-note" role="status"></span></div>';
+  h+=shareRow();
   box.innerHTML=h;
 
   const ps=p=>STEMS[p[0]][0]+BRANCHES[p[1]][0];
-  lastSummary='[강아지 사주] '+rawName+' ('+zodiac+'띠)\n'+
-    '연주 '+ps(P.year)+' · 월주 '+ps(P.month)+' · 일주 '+ps(P.day)+(P.hour?' · 시주 '+ps(P.hour):'')+'\n'+
-    '성격: '+dm.t+'. '+dm.d+'\n'+
+  lastSummary='[강아지 사주] '+rawName+josa(rawName,'은','는')+' '+dm.t+' ('+zodiac+'띠)\n'+
+    dm.d+'\n'+
+    '여덟 글자: 연주 '+ps(P.year)+' · 월주 '+ps(P.month)+' · 일주 '+ps(P.day)+(P.hour?' · 시주 '+ps(P.hour):'')+'\n'+
     '오행: '+ELEMENTS.map((e,i)=>e.k+' '+counts[i]).join(', ')+'\n'+
-    luckName+': '+luck[0]+'.'+pairLine;
+    luckName+': '+luck[0]+'.'+pairLine+'\n'+
+    '우리 아이 사주도 보기';
+  lastURL=shareURL();
+  setHash(!isExample);
 }
 
 // 휴대폰에서는 선택 항목을 접어 결과가 바로 보이게 한다
 if(window.matchMedia&&matchMedia('(max-width:820px)').matches)$('more').open=false;
 
-document.addEventListener('input',e=>{if(e.target.closest('#saju-form'))render();});
+document.addEventListener('input',e=>{if(e.target.closest('#saju-form')){if(e.isTrusted)fromLink=false;render();}});
 document.addEventListener('change',e=>{if(e.target.closest('#saju-form'))render();});
 $('saju-form').addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('click',e=>{
-  if(e.target.id!=='copy-btn')return;
-  const n=$('copy-note');
-  try{
-    navigator.clipboard.writeText(lastSummary).then(()=>{n.textContent='복사했어요. 원하는 곳에 붙여 넣으세요.';},()=>{n.textContent='복사가 막혀 있어요. 화면을 캡처해서 공유해 주세요.';});
-  }catch(err){n.textContent='복사가 막혀 있어요. 화면을 캡처해서 공유해 주세요.';}
+  if(e.target.id==='mine-btn'){
+    fromLink=false;
+    $('dog-name').value='';$('birth-date').value='';$('birth-hour').value='';$('owner-date').value='';
+    render();
+    $('dog-name').focus();
+    $('saju-form').scrollIntoView({block:'start'});
+    return;
+  }
+  if(!e.target.classList.contains('share-btn')||!lastSummary)return;
+  const n=e.target.parentNode.querySelector('.note');
+  const copied=()=>{n.textContent='링크와 함께 복사했어요. 원하는 곳에 붙여 넣으세요.';};
+  const blocked=()=>{n.textContent='복사가 막혀 있어요. 주소창의 주소를 복사해서 보내 주세요.';};
+  if(navigator.share){
+    navigator.share({title:'강아지 사주',text:lastSummary,url:lastURL}).catch(()=>{});
+    return;
+  }
+  try{navigator.clipboard.writeText(lastSummary+'\n'+lastURL).then(copied,blocked);}catch(err){blocked();}
 });
+const linked=readHash();
+if(linked){
+  fromLink=true;
+  $('dog-name').value=linked.n;$('birth-date').value=linked.b;$('birth-hour').value=linked.h;
+}
 render();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
