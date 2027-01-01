@@ -84,7 +84,8 @@ details[open] summary::before{content:"−"}
 .who{font-family:var(--display);font-weight:700;font-size:clamp(32px,7vw,48px);line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
 .who em{font-style:normal;background:linear-gradient(transparent 58%,var(--hi) 58%)}
 .meta{margin:0;color:var(--soft);font-size:14px}
-@media (max-width:480px){.hero{flex-direction:column;align-items:stretch;gap:6px}.hero .dog{width:min(66%,240px);align-self:center}.hero-text{flex:none}.hero .pillars{flex:none}}
+/* 휴대폰에서도 그림 왼쪽, 글 오른쪽으로 나란히 둔다 */
+@media (max-width:480px){.hero{gap:8px 12px;padding-left:20px;padding-right:20px}.hero .dog{width:38%}.hero-text{flex:1 1 0}.who{font-size:clamp(23px,6.6vw,30px)}.meta{font-size:13px}}
 
 .pillars{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,max-content);gap:10px;margin-top:10px}
 .pillar{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
@@ -139,6 +140,11 @@ input::placeholder{color:var(--ph);opacity:1}
 /* 날짜·시간 고르기 칸: 입력칸과 같은 모양의 버튼 */
 button.pick{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;text-align:left;color:var(--ph);background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2342271D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;border:1.5px solid var(--edge);border-radius:14px;padding:9px 40px 9px 12px;width:100%;min-height:46px}
 button.pick.filled{color:var(--ink)}
+button.pick.date{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2342271D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3v3M17 3v3M4 10h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+.cal-seg{display:flex;gap:6px;margin:2px 0 4px}
+button.cal-btn{font-family:var(--body);font-weight:500;font-size:15px;line-height:1.3;min-height:40px;padding:6px 18px;color:var(--ink);background:var(--field);box-shadow:inset 0 0 0 1.5px var(--line)}
+button.cal-btn:hover{background:var(--earth-p)}
+button.cal-btn[aria-pressed="true"],button.cal-btn[aria-pressed="true"]:hover{background:var(--ink);color:var(--card);box-shadow:none}
 button.pick:hover{background-color:#FFF4DF}
 button.pick:active{transform:none}
 button.pick[aria-invalid="true"],button.pick[aria-invalid="true"]:focus{border-color:#B5402F;box-shadow:inset 0 0 0 1px #B5402F}
@@ -180,7 +186,6 @@ button.day:disabled,button.day:disabled:hover,button.opt:disabled,button.opt:dis
 .year-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:150px;overflow:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px}
 .opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px;margin-bottom:8px}
 .cal-nav.one{justify-content:center}
 .cal-grid.lunar{margin-top:6px}
 #sheet-body .note{margin-top:10px}
@@ -215,16 +220,18 @@ footer a{color:var(--ink);display:inline-block;padding:12px 6px;margin:-12px -6p
         <input id="dog-name" type="text" maxlength="20" placeholder="강아지의 이름을 입력하세요.">
       </div>
       <div class="field">
-        <span class="label" id="birth-label">생일<small id="birth-cal">양력</small></span>
-        <button type="button" class="pick" id="birth-btn" data-pick="birth" aria-haspopup="dialog" aria-labelledby="birth-label birth-btn">생일을 선택해 주세요</button>
+        <span class="label" id="birth-label">생일</span>
+        <div class="cal-seg" role="group" aria-label="생일 달력 종류"><button type="button" class="cal-btn" data-field="birth" data-set="solar" aria-pressed="true">양력</button><button type="button" class="cal-btn" data-field="birth" data-set="lunar" aria-pressed="false">음력</button></div>
+        <button type="button" class="pick date" id="birth-btn" data-pick="birth" aria-haspopup="dialog" aria-labelledby="birth-label birth-btn">생일을 선택해 주세요</button>
         <input type="hidden" id="birth-date">
       </div>
       <details id="more">
         <summary>강아지와 내 궁합 보기</summary>
         <div class="more">
           <div class="field">
-            <span class="label" id="owner-date-label">내 생년월일<small id="owner-cal">양력</small></span>
-            <button type="button" class="pick" id="owner-date-btn" data-pick="owner" aria-haspopup="dialog" aria-labelledby="owner-date-label owner-date-btn">생년월일을 선택해 주세요</button>
+            <span class="label" id="owner-date-label">내 생년월일</span>
+            <div class="cal-seg" role="group" aria-label="내 생년월일 달력 종류"><button type="button" class="cal-btn" data-field="owner" data-set="solar" aria-pressed="true">양력</button><button type="button" class="cal-btn" data-field="owner" data-set="lunar" aria-pressed="false">음력</button></div>
+            <button type="button" class="pick date" id="owner-date-btn" data-pick="owner" aria-haspopup="dialog" aria-labelledby="owner-date-label owner-date-btn">생년월일을 선택해 주세요</button>
             <input type="hidden" id="owner-date">
           </div>
           <div class="field">
@@ -601,8 +608,8 @@ function lunarLeapOf(y){for(let m=1;m<=12;m++)if(lunarMonth(y,m,true))return m;r
 // ---------- 날짜·시간 고르는 바텀시트 ----------
 const HOURS=['자시 · 23~1시','축시 · 1~3시','인시 · 3~5시','묘시 · 5~7시','진시 · 7~9시','사시 · 9~11시','오시 · 11~13시','미시 · 13~15시','신시 · 15~17시','유시 · 17~19시','술시 · 19~21시','해시 · 21~23시'];
 const PICKS={
-  birth:{input:'birth-date',btn:'birth-btn',cal:'birth-cal',empty:'생일을 선택해 주세요',title:'생일을 선택해 주세요',min:1990},
-  owner:{input:'owner-date',btn:'owner-date-btn',cal:'owner-cal',empty:'생년월일을 선택해 주세요',title:'내 생년월일을 선택해 주세요',min:1920,startY:1990},
+  birth:{input:'birth-date',btn:'birth-btn',empty:'생일을 선택해 주세요',title:'생일을 선택해 주세요',min:1990},
+  owner:{input:'owner-date',btn:'owner-date-btn',empty:'생년월일을 선택해 주세요',title:'내 생년월일을 선택해 주세요',min:1920,startY:1990},
   hour:{input:'owner-hour',btn:'owner-hour-btn',empty:'태어난 시간을 선택해 주세요',title:'태어난 시간을 선택해 주세요'}
 };
 const pad=n=>String(n).padStart(2,'0');
@@ -614,6 +621,30 @@ function lunarOf(input){
   const v=$(input).dataset.lunar;if(!v)return null;
   const a=v.split('-');return{y:+a[0],m:+a[1],d:+a[2],leap:a[3]==='1'};
 }
+// 칸마다 양력으로 고를지 음력으로 고를지를 dataset.cal에 둔다 (없으면 양력).
+function calOf(input){return $(input).dataset.cal==='lunar'?'lunar':'solar';}
+// 양력·음력을 바꾸면 이미 고른 연·월·일 숫자는 그대로 두고 새 달력의 날짜로 다시 읽는다.
+function setCal(key,cal){
+  const c=PICKS[key],inp=$(c.input);
+  if(calOf(c.input)===cal)return;
+  const d=parseDate(inp.value),l=lunarOf(c.input),now=new Date();
+  inp.dataset.cal=cal;
+  delete inp.dataset.lunar;
+  if(d){
+    inp.value='';
+    if(cal==='lunar'){
+      const info=lunarMonth(d.y,d.m,false);
+      if(info&&d.d<=info.len&&info.start+d.d-1<=lJd(now.getFullYear(),now.getMonth()+1,now.getDate())){
+        const x=lFromJd(info.start+d.d-1);
+        inp.value=x[0]+'-'+pad(x[1])+'-'+pad(x[2]);inp.dataset.lunar=d.y+'-'+d.m+'-'+d.d+'-0';
+      }
+    }else if(l){
+      const x=parseDate(l.y+'-'+pad(l.m)+'-'+pad(l.d));
+      if(x&&x.t<=now)inp.value=l.y+'-'+pad(l.m)+'-'+pad(l.d);
+    }
+  }
+  syncPicks();clearNote();
+}
 // 고른 값을 칸에 글자로 보여 준다. 시간의 'x'는 "모름"을 고른 것.
 function syncPicks(){
   for(const k in PICKS){
@@ -624,7 +655,8 @@ function syncPicks(){
       const d=parseDate(v),l=d&&lunarOf(c.input);
       if(l)t='음력 '+l.y+'년 '+(l.leap?'윤':'')+l.m+'월 '+l.d+'일 (양력 '+d.m+'월 '+d.d+'일)';
       else if(d)t=d.y+'년 '+d.m+'월 '+d.d+'일';
-      $(c.cal).textContent=l?'음력':'양력';
+      const cal=calOf(c.input);
+      document.querySelectorAll('.cal-btn[data-field="'+k+'"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===cal));
     }
     b.textContent=t||c.empty;
     b.classList.toggle('filled',!!t);
@@ -639,7 +671,7 @@ function drawSheet(){
       HOURS.map((t,i)=>opt(cur===String(i),'data-h="'+i+'"',t)).join('')+'</div>';
   }else{
     const lunar=pk.cal==='lunar',todayJd=lJd(ty,tm,td);
-    h='<div class="seg" role="group" aria-label="달력 종류">'+opt(!lunar,'data-cal="solar"','양력')+opt(lunar,'data-cal="lunar"','음력')+'</div>';
+    h='';
     if(pk.view==='ym'){
       let ys='',ms='';
       for(let y=ty;y>=c.min;y--)ys+=opt(y===pk.y,'data-y="'+y+'"',y);
@@ -688,14 +720,17 @@ function drawSheet(){
 }
 function openSheet(key){
   const c=PICKS[key],now=new Date();
-  pk={key,cal:'solar',view:'days',y:now.getFullYear(),m:now.getMonth()+1,lm:now.getMonth()+1,leap:false};
+  pk={key,cal:key==='hour'?'solar':calOf(c.input),view:'days',y:now.getFullYear(),m:now.getMonth()+1,lm:now.getMonth()+1,leap:false};
   if(key!=='hour'){
     const d=parseDate($(c.input).value),l=d&&lunarOf(c.input);
-    if(l){pk.cal='lunar';pk.y=l.y;pk.lm=l.m;pk.leap=l.leap;pk.m=d.m;}
+    if(l){pk.y=l.y;pk.lm=l.m;pk.leap=l.leap;pk.m=d.m;}
     else if(d){pk.y=d.y;pk.m=pk.lm=d.m;}
-    else if(c.startY){pk.y=c.startY;pk.m=pk.lm=1;pk.view='ym';}
+    else{
+      if(c.startY){pk.y=c.startY;pk.m=pk.lm=1;}
+      if(c.startY||pk.cal==='lunar')pk.view='ym';
+    }
   }
-  $('sheet-title').textContent=c.title;
+  $('sheet-title').textContent=c.title+(key!=='hour'&&pk.cal==='lunar'?' (음력)':'');
   $('sheet').showModal();
   drawSheet();
   const f=$('sheet-body').querySelector('.day.sel:not(:disabled)')||$('sheet-body').querySelector('.year-grid .sel')||$('sheet-body').querySelector('button:not(:disabled)');
@@ -721,11 +756,6 @@ $('sheet').addEventListener('click',e=>{
     choose(s[0]+'-'+pad(s[1])+'-'+pad(s[2]),pk.y+'-'+pk.lm+'-'+b.dataset.ld+'-'+(pk.leap?1:0));
     return;
   }
-  if(b.dataset.cal){
-    pk.cal=b.dataset.cal;
-    if(pk.cal==='lunar'&&pk.leap&&lunarLeapOf(pk.y)!==pk.lm)pk.leap=false;
-    drawSheet();q('.seg .sel');return;
-  }
   if(b.dataset.step){
     const t=new Date(pk.y,pk.m-1+(+b.dataset.step),1);
     pk.y=t.getFullYear();pk.m=pk.lm=t.getMonth()+1;
@@ -749,7 +779,7 @@ function show(){
   const linked=readHash();
   if(linked){
     $('dog-name').value=linked.n;
-    if($('birth-date').value!==linked.b){delete $('birth-date').dataset.lunar;$('birth-date').value=linked.b;}
+    if($('birth-date').value!==linked.b){delete $('birth-date').dataset.lunar;delete $('birth-date').dataset.cal;$('birth-date').value=linked.b;}
   }
   syncPicks();
   document.querySelector('.share-bar .note').textContent='';
@@ -769,7 +799,7 @@ function show(){
 }
 function goHome(clear){
   fromLink=false;
-  if(clear){$('dog-name').value='';$('birth-date').value='';$('owner-date').value='';$('owner-hour').value='';delete $('birth-date').dataset.lunar;delete $('owner-date').dataset.lunar;}
+  if(clear){$('dog-name').value='';$('birth-date').value='';$('owner-date').value='';$('owner-hour').value='';delete $('birth-date').dataset.lunar;delete $('owner-date').dataset.lunar;delete $('birth-date').dataset.cal;delete $('owner-date').dataset.cal;}
   history.pushState(null,'',location.pathname+location.search);
   show();
 }
@@ -795,6 +825,7 @@ window.addEventListener('popstate',show);
 document.addEventListener('click',e=>{
   const id=e.target.id;
   if(e.target.dataset&&e.target.dataset.pick){openSheet(e.target.dataset.pick);return;}
+  if(e.target.classList.contains('cal-btn')){setCal(e.target.dataset.field,e.target.dataset.set);return;}
   if(e.target.closest('#home-link')){e.preventDefault();if(document.body.dataset.view==='result')goHome(false);return;}
   if(id==='back-btn'){goHome(false);$('dog-name').focus();return;}
   if(id==='mine-btn'||id==='again-btn'){goHome(true);$('dog-name').focus();return;}
