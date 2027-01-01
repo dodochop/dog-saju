@@ -16,21 +16,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 /* 따뜻한 손그림: 크림색 바탕에 테두리 없는 흰 카드, 색은 아주 옅게만. 찹쌀 선 그림이 주인공이고 제목은 손글씨. 밝은 화면 하나로 고정. */
 :root{
   color-scheme:light;
   --bg:#FFF4E2; --card:#FFFDF9; --ink:#42271D; --soft:#775C4C; --line:#EADBC6; --edge:#9B8266;
-  --pop:#E8884F; --pop-ink:#A9501C; --field:#FFF9EF; --hi:#FBE6A6;
+  --pop:#E8884F; --pop-ink:#A9501C; --ph:#957C6C; --field:#FFF9EF; --hi:#FBE6A6;
   --wood:#A9DDBE; --fire:#F6B3A8; --earth:#F5D584; --metal:#D5DAE2; --water:#A9C6F2;
   --wood-p:#E1F2E7; --fire-p:#FCE4DE; --earth-p:#FBEDC6; --metal-p:#EEF0F4; --water-p:#E0EAFA;
   --display:"Gaegu","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --body:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:30px}
 
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
@@ -58,7 +59,9 @@ button.go{width:100%;font-size:24px;padding:14px 20px;margin-top:4px}
 label,.label,summary{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.3}
 label small,.label small{font-family:var(--body);font-weight:400;color:var(--soft);font-size:13px;margin-left:6px}
 input,select{font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--edge);border-radius:14px;padding:9px 12px;width:100%;min-width:0;min-height:46px}
-input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+button:focus-visible,summary:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+/* 입력칸과 고르기 칸은 눌렀을 때 테두리 한 줄만 진해진다 */
+input:focus,button.pick:focus,button.pick:focus-visible{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 details{border-top:1.5px dashed var(--line);padding-top:4px}
 summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
 summary::-webkit-details-marker{display:none}
@@ -83,11 +86,11 @@ details[open] summary::before{content:"−"}
 .meta{margin:0;color:var(--soft);font-size:14px}
 @media (max-width:480px){.hero{flex-direction:column;align-items:stretch;gap:6px}.hero .dog{width:min(66%,240px);align-self:center}.hero-text{flex:none}.hero .pillars{flex:none}}
 
-.pillars{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,max-content);gap:10px;margin-top:10px}
+.pillars{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,max-content);gap:10px;margin-top:10px}
 .pillar{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .pillar .cap{font-family:var(--display);font-weight:700;font-size:17px;color:var(--soft);line-height:1.2;white-space:nowrap}
 .pillar.me .cap{color:var(--pop-ink)}
-.jelly{width:clamp(64px,20vw,84px);height:clamp(64px,20vw,84px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:26px;font-family:var(--display);font-weight:700;font-size:clamp(30px,7.6vw,40px);line-height:.95}
+.jelly{width:clamp(56px,16.5vw,84px);height:clamp(56px,16.5vw,84px);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:26px;font-family:var(--display);font-weight:700;font-size:clamp(30px,7.6vw,40px);line-height:.95}
 .jelly small{font-family:serif;font-size:12px;font-weight:400;color:var(--soft);margin-top:2px}
 .pillar.unknown .jelly{background:transparent;border:1.5px dashed var(--line);color:var(--line)}
 .b0{background:var(--wood)}.b1{background:var(--fire)}.b2{background:var(--earth)}.b3{background:var(--metal)}.b4{background:var(--water)}
@@ -116,7 +119,7 @@ p{margin:0;max-width:33em}
 .pair-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .pair-top h3{margin:0}
 .score{flex:none;display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--fire-p);font-family:var(--display);font-weight:700;font-size:44px;line-height:.9;font-variant-numeric:tabular-nums}
-.score small{display:block;font-size:16px;text-align:center}
+.score small{font-size:.5em;margin-left:1px}
 
 .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .from-link{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;background:var(--earth-p);border-radius:20px;padding:12px 18px}
@@ -131,14 +134,14 @@ button:hover{background:#5A3A2C}
 button:active{transform:scale(.97)}
 ::selection{background:var(--hi);color:var(--ink)}
 input{caret-color:var(--pop-ink)}
-input::placeholder{color:var(--soft);opacity:1}
+input::placeholder{color:var(--ph);opacity:1}
 
 /* 날짜·시간 고르기 칸: 입력칸과 같은 모양의 버튼 */
-button.pick{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;text-align:left;color:var(--soft);background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2342271D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;border:1.5px solid var(--edge);border-radius:14px;padding:9px 40px 9px 12px;width:100%;min-height:46px}
+button.pick{font-family:var(--body);font-weight:400;font-size:16px;line-height:1.5;text-align:left;color:var(--ph);background:var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2342271D' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;border:1.5px solid var(--edge);border-radius:14px;padding:9px 40px 9px 12px;width:100%;min-height:46px}
 button.pick.filled{color:var(--ink)}
 button.pick:hover{background-color:#FFF4DF}
 button.pick:active{transform:none}
-button.pick[aria-invalid="true"]{border-color:#B5402F}
+button.pick[aria-invalid="true"],button.pick[aria-invalid="true"]:focus{border-color:#B5402F;box-shadow:inset 0 0 0 1px #B5402F}
 
 /* 바텀시트: 휴대폰에서는 아래에서 올라오고, 넓은 화면에서는 가운데에 뜬다 */
 dialog#sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:480px;max-height:min(88dvh,660px);background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;overflow:hidden}
@@ -177,6 +180,10 @@ button.day:disabled,button.day:disabled:hover,button.opt:disabled,button.opt:dis
 .year-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:150px;overflow:auto;padding:2px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .month-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:2px}
 .opt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:2px;margin-bottom:8px}
+.cal-nav.one{justify-content:center}
+.cal-grid.lunar{margin-top:6px}
+#sheet-body .note{margin-top:10px}
 
 /* 결과 화면 아래에 떠 있는 공유 막대 (뒤가 비치는 유리) */
 .share-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;flex-direction:column;align-items:center;gap:6px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:rgba(255,244,226,.42);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(255,255,255,.75)}
@@ -208,21 +215,21 @@ footer a{color:var(--ink);display:inline-block;padding:12px 6px;margin:-12px -6p
         <input id="dog-name" type="text" maxlength="20" placeholder="강아지의 이름을 입력하세요.">
       </div>
       <div class="field">
-        <span class="label" id="birth-label">생일<small>양력</small></span>
+        <span class="label" id="birth-label">생일<small id="birth-cal">양력</small></span>
         <button type="button" class="pick" id="birth-btn" data-pick="birth" aria-haspopup="dialog" aria-labelledby="birth-label birth-btn">생일을 선택해 주세요</button>
         <input type="hidden" id="birth-date">
       </div>
       <details id="more">
-        <summary>강아지와 나의 궁합 같이 보기</summary>
+        <summary>강아지와 내 궁합 보기</summary>
         <div class="more">
           <div class="field">
-            <span class="label" id="owner-date-label">보호자님 생년월일<small>양력</small></span>
-            <button type="button" class="pick" id="owner-date-btn" data-pick="owner" aria-haspopup="dialog" aria-labelledby="owner-date-label owner-date-btn">보호자님의 생년월일을 입력해 주세요.</button>
+            <span class="label" id="owner-date-label">내 생년월일<small id="owner-cal">양력</small></span>
+            <button type="button" class="pick" id="owner-date-btn" data-pick="owner" aria-haspopup="dialog" aria-labelledby="owner-date-label owner-date-btn">생년월일을 선택해 주세요</button>
             <input type="hidden" id="owner-date">
           </div>
           <div class="field">
-            <span class="label" id="owner-hour-label">보호자님 태어난 시간<small>몰라도 괜찮아요</small></span>
-            <button type="button" class="pick" id="owner-hour-btn" data-pick="hour" aria-haspopup="dialog" aria-labelledby="owner-hour-label owner-hour-btn">보호자님의 태어난 시간을 선택해 주세요</button>
+            <span class="label" id="owner-hour-label">태어난 시간<small>몰라도 괜찮아요</small></span>
+            <button type="button" class="pick" id="owner-hour-btn" data-pick="hour" aria-haspopup="dialog" aria-labelledby="owner-hour-label owner-hour-btn">태어난 시간을 선택해 주세요</button>
             <input type="hidden" id="owner-hour">
           </div>
         </div>
@@ -353,6 +360,13 @@ function sunLongitude(jd){
   return mod(L+1.915*Math.sin(g)+0.020*Math.sin(2*g),360);
 }
 // a에서 본 b와의 관계
+const OWNER_LUCK={
+  same:['사람 복이 드는 해','나와 같은 기운이 들어와 자신감이 붙어요. 함께할 사람이 늘어나는 해라 산책 친구를 사귀기 좋습니다. 지출이 커지기 쉬우니 강아지 용품은 목록을 적어 두고 사세요.'],
+  gen:['하고 싶은 걸 펼치는 해','표현하고 만드는 힘이 좋아져요. 미뤄 둔 일이나 취미를 시작하기 좋습니다. 일을 벌이다 무리하기 쉬우니 강아지와 걷는 시간을 쉬는 시간으로 삼아 보세요.'],
+  ctl:['움직인 만큼 들어오는 해','움직인 만큼 결과가 따라와요. 챙길 일이 많아 바쁜 해입니다. 바쁠수록 강아지와 보내는 시간을 달력에 먼저 적어 두세요.'],
+  pressed:['책임이 커지는 해','맡는 일이 늘고 지켜야 할 약속이 많아져요. 잘 해내면 인정받는 해입니다. 긴장이 쌓이기 쉬우니 저녁 산책으로 하루를 풀어 주세요.'],
+  fed:['도움받고 배우는 해','챙겨 주는 사람이 생기고 배울 기회가 옵니다. 쉬어 가기에도 좋은 해예요. 집에 있는 시간이 늘면 강아지와 새 놀이를 하나 배워 보세요.']
+};
 function relation(a,b){
   if(a===b)return'same';
   if((a+1)%5===b)return'gen';
@@ -421,6 +435,9 @@ function pillarCell(cap,p,me){
     '<div class="jelly b'+BRANCH_EL[b]+'">'+BRANCHES[b][0]+'<small>'+BRANCHES[b][1]+'</small></div>'+
     '<span class="cap">'+cap+'</span></div>';
 }
+function unknownCell(cap){
+  return'<div class="pillar unknown"><div class="jelly" aria-label="알 수 없음">?</div><div class="jelly" aria-hidden="true">?</div><span class="cap">'+cap+'</span></div>';
+}
 function luckYearOf(now){return now.getMonth()>=10?now.getFullYear()+1:now.getFullYear();}
 // 생일이 계산할 수 있는 값인지 본다. 문제가 없으면 빈 글자를 돌려준다.
 function check(){
@@ -466,7 +483,7 @@ function render(){
   h+='<div class="card hero">'+dogSVG(me)+
      '<div class="hero-text"><p class="who">'+name+josa(rawName,'은','는')+'<br><em>'+dm.t+'</em></p>'+
      '<p class="meta">'+b.y+'년 '+b.m+'월 '+b.d+'일생 · '+esc(ageText(b,now))+' · '+zodiac+'띠'+(zodiac==='개'?' (강아지 중의 강아지)':'')+'</p></div>'+
-     '<div class="pillars">'+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div>'+
+     '<div class="pillars">'+unknownCell('시주')+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div>'+
      '</div>';
 
   h+='<section class="card"><span class="tag t1">타고난 성격 · '+STEMS[me][0]+ELEMENTS[meEl].k+'</span>'+
@@ -505,8 +522,10 @@ function render(){
        [['궁합 총평',pr.total],['좋은 점',pr.good],['안 맞는 점',pr.bad],['함께하면 좋을 활동',pr.act]]
          .map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+
        '</dl><p class="tip"><b>보호자님의 기운</b>'+oLine+'</p></section>';
+    const ol=OWNER_LUCK[relation(oEl,stemEl(ls))];
+    h+='<section class="card"><span class="tag t2">보호자님의 '+luckName+' 운세</span><h3>'+ol[0]+'</h3><p>'+ol[1]+'</p></section>';
   }else{
-    h+='<section class="card"><span class="tag t4">보호자 궁합</span><p>보호자 생일을 넣으면 둘의 궁합을 봐 드려요.</p><div class="actions"><button type="button" class="ghost" id="owner-btn">보호자 생일 넣기</button></div></section>';
+    h+='<section class="card"><span class="tag t4">보호자 궁합</span><p>내 생년월일을 넣으면 둘의 궁합을 봐 드려요.</p><div class="actions"><button type="button" class="ghost" id="owner-btn">내 생년월일 넣기</button></div></section>';
   }
 
   h+='<div class="actions"><button type="button" class="ghost" id="again-btn">다른 아이도 보기</button></div>';
@@ -522,54 +541,145 @@ function render(){
   lastURL=shareURL();
 }
 
+// 음력 → 양력 (한국 표준시 기준, 합삭과 중기를 천문 계산으로 구한다)
+const L_TZ=9,L_PI=Math.PI;
+function lJd(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function lFromJd(jd){const a=jd+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor(b*146097/4),d=Math.floor((4*c+3)/1461),e=c-Math.floor(1461*d/4),m=Math.floor((5*e+2)/153);return[100*b+d-4800+Math.floor(m/10),m+3-12*Math.floor(m/10),e-Math.floor((153*m+2)/5)+1];}
+function lNewMoon(k){
+  const T=k/1236.85,T2=T*T,T3=T2*T,dr=L_PI/180;
+  let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3;
+  J+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+  const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,
+        Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,
+        F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+  let C=(0.1734-0.000393*T)*Math.sin(M*dr)+0.0021*Math.sin(2*dr*M);
+  C=C-0.4068*Math.sin(Mp*dr)+0.0161*Math.sin(dr*2*Mp);
+  C=C-0.0004*Math.sin(dr*3*Mp);
+  C=C+0.0104*Math.sin(dr*2*F)-0.0051*Math.sin(dr*(M+Mp));
+  C=C-0.0074*Math.sin(dr*(M-Mp))+0.0004*Math.sin(dr*(2*F+M));
+  C=C-0.0004*Math.sin(dr*(2*F-M))-0.0006*Math.sin(dr*(2*F+Mp));
+  C=C+0.0010*Math.sin(dr*(2*F-Mp))+0.0005*Math.sin(dr*(2*Mp+M));
+  const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;
+  return Math.floor(J+C-dt+0.5+L_TZ/24);
+}
+function lSun(jdn){
+  const T=(jdn-2451545.5-L_TZ/24)/36525,T2=T*T,dr=L_PI/180;
+  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+  let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(dr*M);
+  DL+=(0.019993-0.000101*T)*Math.sin(dr*2*M)+0.000290*Math.sin(dr*3*M);
+  // 겉보기 황경으로 보정 (광행차와 장동)
+  let L=(L0+DL-0.00569-0.00478*Math.sin((125.04-1934.136*T)*dr))*dr;L-=L_PI*2*Math.floor(L/(L_PI*2));
+  return Math.floor(L/L_PI*6);
+}
+function lMonth11(y){
+  const k=Math.floor((lJd(y,12,31)-2415021)/29.530588853);
+  let nm=lNewMoon(k);
+  if(lSun(nm)>=9)nm=lNewMoon(k-1);
+  return nm;
+}
+function lLeapOff(a11){
+  const k=Math.floor((a11-2415021.076998695)/29.530588853+0.5);
+  let last,i=1,arc=lSun(lNewMoon(k+i));
+  do{last=arc;i++;arc=lSun(lNewMoon(k+i));}while(arc!==last&&i<14);
+  return i-1;
+}
+// 음력 y년 m월(leap이면 윤달)의 첫날과 길이. 그런 달이 없으면 null.
+function lunarMonth(y,m,leap){
+  const a11=m<11?lMonth11(y-1):lMonth11(y),b11=m<11?lMonth11(y):lMonth11(y+1);
+  const k=Math.floor(0.5+(a11-2415021.076998695)/29.530588853);
+  let off=m-11;if(off<0)off+=12;
+  if(b11-a11>365){
+    const lo=lLeapOff(a11);let lm=lo-2;if(lm<=0)lm+=12;
+    if(leap&&m!==lm)return null;
+    if(leap||off>=lo)off+=1;
+  }else if(leap)return null;
+  const start=lNewMoon(k+off);
+  return{start,len:lNewMoon(k+off+1)-start};
+}
+function lunarLeapOf(y){for(let m=1;m<=12;m++)if(lunarMonth(y,m,true))return m;return 0;}
+
 // ---------- 날짜·시간 고르는 바텀시트 ----------
 const HOURS=['자시 · 23~1시','축시 · 1~3시','인시 · 3~5시','묘시 · 5~7시','진시 · 7~9시','사시 · 9~11시','오시 · 11~13시','미시 · 13~15시','신시 · 15~17시','유시 · 17~19시','술시 · 19~21시','해시 · 21~23시'];
 const PICKS={
-  birth:{input:'birth-date',btn:'birth-btn',empty:'생일을 선택해 주세요',title:'생일을 선택해 주세요',min:1990},
-  owner:{input:'owner-date',btn:'owner-date-btn',empty:'보호자님의 생년월일을 입력해 주세요.',title:'보호자님의 생년월일을 선택해 주세요',min:1920,startY:1990},
-  hour:{input:'owner-hour',btn:'owner-hour-btn',empty:'보호자님의 태어난 시간을 선택해 주세요',title:'보호자님의 태어난 시간을 선택해 주세요'}
+  birth:{input:'birth-date',btn:'birth-btn',cal:'birth-cal',empty:'생일을 선택해 주세요',title:'생일을 선택해 주세요',min:1990},
+  owner:{input:'owner-date',btn:'owner-date-btn',cal:'owner-cal',empty:'생년월일을 선택해 주세요',title:'내 생년월일을 선택해 주세요',min:1920,startY:1990},
+  hour:{input:'owner-hour',btn:'owner-hour-btn',empty:'태어난 시간을 선택해 주세요',title:'태어난 시간을 선택해 주세요'}
 };
 const pad=n=>String(n).padStart(2,'0');
 const icon=d=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
-let pk=null; // 열려 있는 시트: {key, view:'days'|'ym', y, m}
+let pk=null; // 열려 있는 시트: {key, cal:'solar'|'lunar', view:'days'|'ym', y, m, lm, leap}
 
+// 칸에는 늘 양력 날짜(YYYY-MM-DD)를 담는다. 음력으로 골랐으면 dataset.lunar에 'y-m-d-윤달여부'를 같이 둔다.
+function lunarOf(input){
+  const v=$(input).dataset.lunar;if(!v)return null;
+  const a=v.split('-');return{y:+a[0],m:+a[1],d:+a[2],leap:a[3]==='1'};
+}
 // 고른 값을 칸에 글자로 보여 준다. 시간의 'x'는 "모름"을 고른 것.
 function syncPicks(){
   for(const k in PICKS){
     const c=PICKS[k],v=$(c.input).value,b=$(c.btn);
     let t='';
     if(k==='hour')t=v==='x'?'모름':(/^\d+$/.test(v)?HOURS[+v]:'');
-    else{const d=parseDate(v);if(d)t=d.y+'년 '+d.m+'월 '+d.d+'일';}
+    else{
+      const d=parseDate(v),l=d&&lunarOf(c.input);
+      if(l)t='음력 '+l.y+'년 '+(l.leap?'윤':'')+l.m+'월 '+l.d+'일 (양력 '+d.m+'월 '+d.d+'일)';
+      else if(d)t=d.y+'년 '+d.m+'월 '+d.d+'일';
+      $(c.cal).textContent=l?'음력':'양력';
+    }
     b.textContent=t||c.empty;
     b.classList.toggle('filled',!!t);
   }
 }
 function drawSheet(){
   const c=PICKS[pk.key],now=new Date(),ty=now.getFullYear(),tm=now.getMonth()+1,td=now.getDate(),cur=$(c.input).value;
+  const opt=(on,attrs,label,off)=>'<button type="button" class="opt'+(on?' sel':'')+'" '+attrs+' aria-pressed="'+!!on+'"'+(off?' disabled':'')+'>'+label+'</button>';
   let h='';
   if(pk.key==='hour'){
     h='<div class="opt-grid"><button type="button" class="opt wide'+(cur==='x'?' sel':'')+'" data-h="x" aria-pressed="'+(cur==='x')+'">모름</button>'+
-      HOURS.map((t,i)=>'<button type="button" class="opt'+(cur===String(i)?' sel':'')+'" data-h="'+i+'" aria-pressed="'+(cur===String(i))+'">'+t+'</button>').join('')+'</div>';
-  }else if(pk.view==='ym'){
-    let ys='',ms='';
-    for(let y=ty;y>=c.min;y--)ys+='<button type="button" class="opt'+(y===pk.y?' sel':'')+'" data-y="'+y+'" aria-pressed="'+(y===pk.y)+'">'+y+'</button>';
-    for(let m=1;m<=12;m++)ms+='<button type="button" class="opt'+(m===pk.m?' sel':'')+'" data-m="'+m+'" aria-pressed="'+(m===pk.m)+'"'+(pk.y===ty&&m>tm?' disabled':'')+'>'+m+'월</button>';
-    h='<p class="pick-cap" id="cap-y">연도</p><div class="year-grid" role="group" aria-labelledby="cap-y">'+ys+'</div>'+
-      '<p class="pick-cap" id="cap-m">월</p><div class="month-grid" role="group" aria-labelledby="cap-m">'+ms+'</div>';
+      HOURS.map((t,i)=>opt(cur===String(i),'data-h="'+i+'"',t)).join('')+'</div>';
   }else{
-    const first=new Date(pk.y,pk.m-1,1).getDay(),len=new Date(pk.y,pk.m,0).getDate();
-    const prevOff=pk.y===c.min&&pk.m===1,nextOff=pk.y===ty&&pk.m===tm;
-    let cells='';
-    for(let i=0;i<first;i++)cells+='<span></span>';
-    for(let d=1;d<=len;d++){
-      const iso=pk.y+'-'+pad(pk.m)+'-'+pad(d),isToday=pk.y===ty&&pk.m===tm&&d===td,off=pk.y===ty&&pk.m===tm&&d>td;
-      cells+='<button type="button" class="day'+(iso===cur?' sel':'')+(isToday?' today':'')+'" data-d="'+iso+'" aria-label="'+pk.y+'년 '+pk.m+'월 '+d+'일'+(isToday?' 오늘':'')+'" aria-pressed="'+(iso===cur)+'"'+(off?' disabled':'')+'>'+d+'</button>';
+    const lunar=pk.cal==='lunar',todayJd=lJd(ty,tm,td);
+    h='<div class="seg" role="group" aria-label="달력 종류">'+opt(!lunar,'data-cal="solar"','양력')+opt(lunar,'data-cal="lunar"','음력')+'</div>';
+    if(pk.view==='ym'){
+      let ys='',ms='';
+      for(let y=ty;y>=c.min;y--)ys+=opt(y===pk.y,'data-y="'+y+'"',y);
+      if(lunar){
+        const lp=lunarLeapOf(pk.y);
+        for(let m=1;m<=12;m++){
+          ms+=opt(m===pk.lm&&!pk.leap,'data-lm="'+m+'" data-leap="0"',m+'월',lunarMonth(pk.y,m,false).start>todayJd);
+          if(lp===m)ms+=opt(m===pk.lm&&pk.leap,'data-lm="'+m+'" data-leap="1"','윤'+m+'월',lunarMonth(pk.y,m,true).start>todayJd);
+        }
+      }else{
+        for(let m=1;m<=12;m++)ms+=opt(m===pk.m,'data-m="'+m+'"',m+'월',pk.y===ty&&m>tm);
+      }
+      h+='<p class="pick-cap" id="cap-y">연도</p><div class="year-grid" role="group" aria-labelledby="cap-y">'+ys+'</div>'+
+        '<p class="pick-cap" id="cap-m">월</p><div class="month-grid" role="group" aria-labelledby="cap-m">'+ms+'</div>';
+    }else if(lunar){
+      const info=lunarMonth(pk.y,pk.lm,pk.leap)||lunarMonth(pk.y,pk.lm,false),l=lunarOf(c.input);
+      const name=pk.y+'년 '+(pk.leap?'윤':'')+pk.lm+'월',s1=lFromJd(info.start),s2=lFromJd(info.start+info.len-1);
+      let cells='';
+      for(let d=1;d<=info.len;d++){
+        const on=!!l&&l.y===pk.y&&l.m===pk.lm&&l.leap===pk.leap&&l.d===d;
+        cells+='<button type="button" class="day'+(on?' sel':'')+'" data-ld="'+d+'" aria-label="음력 '+name+' '+d+'일" aria-pressed="'+on+'"'+(info.start+d-1>todayJd?' disabled':'')+'>'+d+'</button>';
+      }
+      h+='<div class="cal-nav one"><button type="button" class="ym-btn" id="cal-ym" aria-label="음력 '+name+', 연도와 월 바꾸기">음력 '+name+icon('M6 9l6 6 6-6')+'</button></div>'+
+        '<div class="cal-grid lunar">'+cells+'</div>'+
+        '<p class="note">양력으로는 '+s1[0]+'년 '+s1[1]+'월 '+s1[2]+'일부터 '+(s2[0]!==s1[0]?s2[0]+'년 ':'')+s2[1]+'월 '+s2[2]+'일까지예요.</p>';
+    }else{
+      const first=new Date(pk.y,pk.m-1,1).getDay(),len=new Date(pk.y,pk.m,0).getDate();
+      const prevOff=pk.y===c.min&&pk.m===1,nextOff=pk.y===ty&&pk.m===tm,solarCur=lunarOf(c.input)?'':cur;
+      let cells='';
+      for(let i=0;i<first;i++)cells+='<span></span>';
+      for(let d=1;d<=len;d++){
+        const iso=pk.y+'-'+pad(pk.m)+'-'+pad(d),isToday=pk.y===ty&&pk.m===tm&&d===td,off=pk.y===ty&&pk.m===tm&&d>td;
+        cells+='<button type="button" class="day'+(iso===solarCur?' sel':'')+(isToday?' today':'')+'" data-d="'+iso+'" aria-label="'+pk.y+'년 '+pk.m+'월 '+d+'일'+(isToday?' 오늘':'')+'" aria-pressed="'+(iso===solarCur)+'"'+(off?' disabled':'')+'>'+d+'</button>';
+      }
+      h+='<div class="cal-nav"><button type="button" class="icon" data-step="-1" aria-label="이전 달"'+(prevOff?' disabled':'')+'>'+icon('M15 6l-6 6 6 6')+'</button>'+
+        '<button type="button" class="ym-btn" id="cal-ym" aria-label="'+pk.y+'년 '+pk.m+'월, 연도와 월 바꾸기">'+pk.y+'년 '+pk.m+'월'+icon('M6 9l6 6 6-6')+'</button>'+
+        '<button type="button" class="icon" data-step="1" aria-label="다음 달"'+(nextOff?' disabled':'')+'>'+icon('M9 6l6 6-6 6')+'</button></div>'+
+        '<div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>'+
+        '<div class="cal-grid">'+cells+'</div>';
     }
-    h='<div class="cal-nav"><button type="button" class="icon" data-step="-1" aria-label="이전 달"'+(prevOff?' disabled':'')+'>'+icon('M15 6l-6 6 6 6')+'</button>'+
-      '<button type="button" class="ym-btn" id="cal-ym" aria-label="'+pk.y+'년 '+pk.m+'월, 연도와 월 바꾸기">'+pk.y+'년 '+pk.m+'월'+icon('M6 9l6 6 6-6')+'</button>'+
-      '<button type="button" class="icon" data-step="1" aria-label="다음 달"'+(nextOff?' disabled':'')+'>'+icon('M9 6l6 6-6 6')+'</button></div>'+
-      '<div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>'+
-      '<div class="cal-grid">'+cells+'</div>';
   }
   const body=$('sheet-body');
   body.innerHTML=h;
@@ -578,20 +688,23 @@ function drawSheet(){
 }
 function openSheet(key){
   const c=PICKS[key],now=new Date();
-  pk={key,view:'days',y:now.getFullYear(),m:now.getMonth()+1};
+  pk={key,cal:'solar',view:'days',y:now.getFullYear(),m:now.getMonth()+1,lm:now.getMonth()+1,leap:false};
   if(key!=='hour'){
-    const d=parseDate($(c.input).value);
-    if(d){pk.y=d.y;pk.m=d.m;}
-    else if(c.startY){pk.y=c.startY;pk.m=1;pk.view='ym';}
+    const d=parseDate($(c.input).value),l=d&&lunarOf(c.input);
+    if(l){pk.cal='lunar';pk.y=l.y;pk.lm=l.m;pk.leap=l.leap;pk.m=d.m;}
+    else if(d){pk.y=d.y;pk.m=pk.lm=d.m;}
+    else if(c.startY){pk.y=c.startY;pk.m=pk.lm=1;pk.view='ym';}
   }
   $('sheet-title').textContent=c.title;
   $('sheet').showModal();
   drawSheet();
-  const f=$('sheet-body').querySelector('.sel:not(:disabled)')||$('sheet-body').querySelector('button:not(:disabled)');
+  const f=$('sheet-body').querySelector('.day.sel:not(:disabled)')||$('sheet-body').querySelector('.year-grid .sel')||$('sheet-body').querySelector('button:not(:disabled)');
   if(f)f.focus();
 }
-function choose(v){
-  $(PICKS[pk.key].input).value=v;
+function choose(v,lunar){
+  const inp=$(PICKS[pk.key].input);
+  inp.value=v;
+  if(lunar)inp.dataset.lunar=lunar;else delete inp.dataset.lunar;
   syncPicks();clearNote();
   $('sheet').close();
 }
@@ -603,16 +716,31 @@ $('sheet').addEventListener('click',e=>{
   if(b.id==='sheet-x'){$('sheet').close();return;}
   if(b.dataset.d){choose(b.dataset.d);return;}
   if(b.dataset.h){choose(b.dataset.h);return;}
+  if(b.dataset.ld){
+    const info=lunarMonth(pk.y,pk.lm,pk.leap),s=lFromJd(info.start+(+b.dataset.ld)-1);
+    choose(s[0]+'-'+pad(s[1])+'-'+pad(s[2]),pk.y+'-'+pk.lm+'-'+b.dataset.ld+'-'+(pk.leap?1:0));
+    return;
+  }
+  if(b.dataset.cal){
+    pk.cal=b.dataset.cal;
+    if(pk.cal==='lunar'&&pk.leap&&lunarLeapOf(pk.y)!==pk.lm)pk.leap=false;
+    drawSheet();q('.seg .sel');return;
+  }
   if(b.dataset.step){
     const t=new Date(pk.y,pk.m-1+(+b.dataset.step),1);
-    pk.y=t.getFullYear();pk.m=t.getMonth()+1;
+    pk.y=t.getFullYear();pk.m=pk.lm=t.getMonth()+1;
     drawSheet();q('[data-step="'+b.dataset.step+'"]:not(:disabled)');
-    if(!$('sheet').contains(document.activeElement)||document.activeElement===document.body)q('#cal-ym');
+    if(!$('sheet-body').contains(document.activeElement))q('#cal-ym');
     return;
   }
   if(b.id==='cal-ym'){pk.view='ym';drawSheet();q('.year-grid .sel');return;}
-  if(b.dataset.y){pk.y=+b.dataset.y;if(pk.y===ty&&pk.m>tm)pk.m=tm;drawSheet();q('.year-grid .sel');return;}
-  if(b.dataset.m){pk.m=+b.dataset.m;pk.view='days';drawSheet();q('#cal-ym');return;}
+  if(b.dataset.y){
+    pk.y=+b.dataset.y;if(pk.y===ty&&pk.m>tm)pk.m=tm;
+    if(pk.leap&&lunarLeapOf(pk.y)!==pk.lm)pk.leap=false;
+    drawSheet();q('.year-grid .sel');return;
+  }
+  if(b.dataset.m){pk.m=pk.lm=+b.dataset.m;pk.view='days';drawSheet();q('#cal-ym');return;}
+  if(b.dataset.lm){pk.lm=+b.dataset.lm;pk.leap=b.dataset.leap==='1';pk.view='days';drawSheet();q('#cal-ym');return;}
 });
 
 // 화면은 둘이다: 입력만 있는 첫 화면(home)과 결과 화면(result).
@@ -620,7 +748,8 @@ $('sheet').addEventListener('click',e=>{
 function show(){
   const linked=readHash();
   if(linked){
-    $('dog-name').value=linked.n;$('birth-date').value=linked.b;
+    $('dog-name').value=linked.n;
+    if($('birth-date').value!==linked.b){delete $('birth-date').dataset.lunar;$('birth-date').value=linked.b;}
   }
   syncPicks();
   document.querySelector('.share-bar .note').textContent='';
@@ -640,7 +769,7 @@ function show(){
 }
 function goHome(clear){
   fromLink=false;
-  if(clear){$('dog-name').value='';$('birth-date').value='';$('owner-date').value='';$('owner-hour').value='';}
+  if(clear){$('dog-name').value='';$('birth-date').value='';$('owner-date').value='';$('owner-hour').value='';delete $('birth-date').dataset.lunar;delete $('owner-date').dataset.lunar;}
   history.pushState(null,'',location.pathname+location.search);
   show();
 }
