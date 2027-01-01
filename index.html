@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>강아지 사주</title>
+<title>찹쌀도사 · 강아지 사주</title>
 <meta name="claude:search" content="강아지 생일을 넣으면 사주팔자(연주·월주·일주·시주)를 계산해 성격, 오행 균형, 새해 운세, 보호자와의 궁합을 풀어 주는 한국어 페이지. 이름과 생년월일, 태어난 시간을 입력하면 강아지 캐릭터와 풀이 카드가 바로 바뀐다. 크림색 바탕에 손글씨 제목, 테두리 없는 흰 카드, 찹쌀 강아지 선 그림과 옅은 파스텔 색으로 꾸민 따뜻하고 귀여운 디자인. 반려견 사주, 멍멍이 운세, 펫 사주라고도 부른다.">
 <meta name="description" content="생일만 알면 돼요. 우리 강아지가 타고난 여덟 글자로 성격과 기운, 새해 운세, 보호자 궁합을 풀어 드려요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="강아지 사주">
+<meta property="og:title" content="찹쌀도사 · 강아지 사주">
 <meta property="og:description" content="생일만 알면 돼요. 우리 강아지가 타고난 여덟 글자로 성격과 기운, 새해 운세, 보호자 궁합을 풀어 드려요.">
 <meta property="og:url" content="https://dodochop.github.io/dog-saju/">
 <meta property="og:image" content="https://dodochop.github.io/dog-saju/assets/og.png">
@@ -34,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:30px}
 
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{flex:none;width:clamp(96px,26vw,132px);height:auto}
+.logo{flex:none;width:clamp(76px,20vw,104px);height:auto}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(46px,11vw,72px);line-height:1;margin:0}
 h1 em{font-style:normal;color:var(--pop-ink)}
 .lede{margin:0;flex:1 1 260px;color:var(--soft);font-size:15px;max-width:28em}
@@ -110,7 +110,7 @@ p{margin:0;max-width:33em}
 button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font-size:20px;padding:8px 20px}
 button.ghost:hover{background:var(--card)}
 .brand{flex:1 1 100%;display:flex;align-items:center;gap:8px;margin-top:6px;font-family:var(--display);font-weight:700;font-size:18px;color:var(--soft)}
-.brand img{width:34px;height:auto}
+.brand-dog{flex:none;width:26px;height:auto}
 button{font:inherit;font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2;cursor:pointer;color:var(--card);background:var(--ink);border:0;border-radius:999px;padding:10px 26px;transition:transform .08s}
 button:hover{background:#5A3A2C}
 button:active{transform:scale(.97)}
@@ -122,9 +122,9 @@ footer a{color:var(--ink);display:inline-block;padding:12px 6px;margin:-12px -6p
 <body>
 <div class="wrap">
   <header>
-    <img class="logo" src="assets/chopssal-logo.svg" width="264" height="246" alt="찹쌀 로고: 선글라스를 쓴 보호자와 복슬복슬한 강아지">
-    <h1>강아지 <em>사주</em></h1>
-    <p class="lede">생일만 알면 돼요. 우리 아이가 타고난 여덟 글자로 성격과 기운, 새해 운세를 풀어 드려요.</p>
+    <svg class="logo" viewBox="214 250 596 680" role="img" aria-label="찹쌀도사 로고: 앉아 있는 찹쌀 강아지"><image href="assets/dog-base.png" x="0" y="0" width="1024" height="1024"/></svg>
+    <h1>찹쌀<em>도사</em></h1>
+    <p class="lede">강아지 사주 보는 찹쌀도사예요. 생일만 알려 주면 타고난 여덟 글자로 성격과 기운, 새해 운세를 풀어 드려요.</p>
   </header>
 
   <div class="cols">
@@ -350,7 +350,7 @@ function render(){
      '<div class="hero-text"><p class="who">'+name+josa(rawName,'은','는')+'<br><em>'+dm.t+'</em></p>'+
      '<p class="meta">'+b.y+'년 '+b.m+'월 '+b.d+'일생 · '+esc(ageText(b,now))+' · '+zodiac+'띠'+(zodiac==='개'?' (강아지 중의 강아지)':'')+'</p></div>'+
      '<div class="pillars">'+(P.hour?pillarCell('시주',P.hour):unknownCell('시주'))+pillarCell('일주 · 나',P.day,true)+pillarCell('월주',P.month)+pillarCell('연주',P.year)+'</div>'+
-     '<p class="brand"><img src="assets/chopssal-logo.svg" alt="" width="264" height="246">강아지 사주 · CHOPSSAL</p></div>';
+     '<p class="brand"><svg class="brand-dog" viewBox="214 250 596 680" aria-hidden="true"><image href="assets/dog-base.png" x="0" y="0" width="1024" height="1024"/></svg>찹쌀도사 · CHOPSSAL</p></div>';
   h+=shareRow();
 
   h+='<section class="card"><span class="tag t1">타고난 성격 · '+STEMS[me][0]+ELEMENTS[meEl].k+'</span>'+
@@ -383,7 +383,7 @@ function render(){
   box.innerHTML=h;
 
   const ps=p=>STEMS[p[0]][0]+BRANCHES[p[1]][0];
-  lastSummary='[강아지 사주] '+rawName+josa(rawName,'은','는')+' '+dm.t+' ('+zodiac+'띠)\n'+
+  lastSummary='[찹쌀도사] '+rawName+josa(rawName,'은','는')+' '+dm.t+' ('+zodiac+'띠)\n'+
     dm.d+'\n'+
     '여덟 글자: 연주 '+ps(P.year)+' · 월주 '+ps(P.month)+' · 일주 '+ps(P.day)+(P.hour?' · 시주 '+ps(P.hour):'')+'\n'+
     '오행: '+ELEMENTS.map((e,i)=>e.k+' '+counts[i]).join(', ')+'\n'+
@@ -413,7 +413,7 @@ document.addEventListener('click',e=>{
   const copied=()=>{n.textContent='링크와 함께 복사했어요. 원하는 곳에 붙여 넣으세요.';};
   const blocked=()=>{n.textContent='복사가 막혀 있어요. 주소창의 주소를 복사해서 보내 주세요.';};
   if(navigator.share){
-    navigator.share({title:'강아지 사주',text:lastSummary,url:lastURL}).catch(()=>{});
+    navigator.share({title:'찹쌀도사',text:lastSummary,url:lastURL}).catch(()=>{});
     return;
   }
   try{navigator.clipboard.writeText(lastSummary+'\n'+lastURL).then(copied,blocked);}catch(err){blocked();}
